@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GTA VI Mobile Lite – Low-End Port</title>
+<meta name="claude:search" content="A mobile prank page styled like a store listing for a fake GTA 6 Lite port for low-end Android phones. It runs a device check and fake install, rotates into a game controller layout, asks the viewer to press X, then reveals a joke signed by aloneeby. Neon Vice City look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0615;--pink:#ff2e93;--orange:#ff8a3d;--cyan:#27e6ff;--green:#3ddc84;--text:#fff;--mute:#b9a9d6;--card:#170d2b;--line:#ffffff17;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;background:radial-gradient(120% 50% at 50% 0%,#4a1170 0%,transparent 65%),var(--bg)}
+.screen{display:none;min-height:100vh;padding:22px 18px 30px;flex-direction:column;gap:16px;max-width:460px;margin:0 auto;animation:in .45s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{display:flex;gap:14px;align-items:center}
+.icon{flex:none;width:92px;height:92px;border-radius:22px;background:linear-gradient(160deg,var(--orange),var(--pink) 55%,#6b1fd1);display:grid;place-items:center;font-weight:900;font-size:30px;letter-spacing:-1px;box-shadow:0 10px 30px #ff2e9355}
+.icon small{display:block;font-size:13px;letter-spacing:.3em;text-align:center}
+h1{font-size:22px;margin:0 0 4px}
+.dev{color:var(--cyan);font-size:13px;font-weight:600}
+.tag{color:var(--mute);font-size:12px;margin-top:3px}
+.stats{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.stats div{flex:1;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:15px}
+.stats span{font-size:11px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--mute);letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row span:first-child{color:var(--mute)}
+.ok{color:var(--green);font-weight:700}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.shot{flex:none;width:150px;height:92px;border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-size:11px;font-weight:700}
+.shot:nth-child(1){background:linear-gradient(135deg,#ff8a3d,#ff2e93)}
+.shot:nth-child(2){background:linear-gradient(135deg,#27e6ff,#6b1fd1)}
+.shot:nth-child(3){background:linear-gradient(135deg,#ff2e93,#2a0b52)}
+button{font:inherit;font-weight:800;letter-spacing:.06em;border:0;border-radius:14px;padding:16px;width:100%;color:#fff;background:linear-gradient(90deg,var(--pink),var(--orange));box-shadow:0 8px 26px #ff2e9344}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;border:1px solid #ffffff33;box-shadow:none}
+.fine{font-size:11px;color:var(--mute);opacity:.75;text-align:center;line-height:1.5}
+.center{align-items:center;justify-content:center;text-align:center}
+.bar{width:100%;height:10px;background:#ffffff14;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .25s}
+.pct{font-size:46px;font-weight:900;font-variant-numeric:tabular-nums}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cyan);min-height:18px}
+.big{font-size:54px;font-weight:900;line-height:1.05;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.emoji{font-size:84px;animation:pop 1s ease infinite alternate}
+@keyframes pop{to{transform:scale(1.15) rotate(-6deg)}}
+.by{padding:10px 18px;border-radius:99px;background:var(--card);border:1px solid #ff2e9355;font-weight:700}
+.by em{font-style:normal;color:var(--pink)}
+.shake{animation:sh .4s 3}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#game{display:none;position:fixed;inset:0;z-index:50;background:#05030b;overflow:hidden}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;background:radial-gradient(80% 120% at 50% 0%,#4a1170,#05030b 72%);display:flex;align-items:center;justify-content:space-between;padding:0 6%;user-select:none;-webkit-user-select:none;touch-action:none}
+.pad{display:flex;flex-direction:column;align-items:center;gap:2.5vmin;color:var(--mute);font-size:3vmin;letter-spacing:.2em}
+.stick{width:30vmin;height:30vmin;border-radius:50%;border:2px solid #ffffff3a;background:radial-gradient(circle,#ffffff14,#ffffff05);display:grid;place-items:center}
+.stick i{width:13vmin;height:13vmin;border-radius:50%;background:linear-gradient(160deg,#ffffff55,#ffffff1a);border:2px solid #ffffff55;animation:wob 3s ease-in-out infinite}
+@keyframes wob{25%{transform:translate(2vmin,-1vmin)}50%{transform:translate(-1vmin,2vmin)}75%{transform:translate(-2vmin,-1vmin)}}
+.face{display:grid;grid-template-columns:repeat(3,15vmin);grid-template-rows:repeat(3,15vmin);gap:1vmin}
+.fb{width:100%;height:100%;padding:0;border-radius:50%;border:2px solid #ffffff44;background:#ffffff0f;color:#fff;font-size:7vmin;font-weight:700;letter-spacing:0;box-shadow:none;display:grid;place-items:center}
+.fb.t{grid-column:2;grid-row:1}.fb.l{grid-column:1;grid-row:2}.fb.r{grid-column:3;grid-row:2}
+#bx{grid-column:2;grid-row:3;border-color:var(--pink);background:linear-gradient(160deg,var(--pink),var(--orange));animation:glow 1.1s ease-in-out infinite}
+#bx.down{transform:scale(.88);animation:none}
+@keyframes glow{50%{box-shadow:0 0 0 2.2vmin #ff2e9333,0 0 6vmin #ff2e93aa}}
+.sh{position:absolute;top:5vmin;padding:1.6vmin 4.5vmin;border-radius:3vmin;border:1px solid #ffffff3a;font-size:3.2vmin;color:var(--mute)}
+.mid{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2.2vmin}
+.mlogo{font-size:12vmin;font-weight:900;line-height:1;background:linear-gradient(180deg,var(--orange),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.blink{font-size:4.2vmin;font-weight:800;letter-spacing:.18em;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.25}}
+.legend{font-size:2.8vmin;color:var(--mute);line-height:1.7}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="s1">
+  <div class="hero">
+    <div class="icon"><div>GTA<small>VI</small></div></div>
+    <div>
+      <h1>GTA VI Mobile Lite</h1>
+      <div class="dev">Low-End Port · Build 0.9.2</div>
+      <div class="tag">Optimized for 2 GB RAM devices</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>4.8 ★</b><span>2.1M reviews</span></div>
+    <div><b>1.2 GB</b><span>Lite size</span></div>
+    <div><b>10M+</b><span>Installs</span></div>
+  </div>
+  <div class="shots"><div class="shot">Vice City Lite</div><div class="shot">30 FPS Mode</div><div class="shot">Offline Play</div></div>
+  <div class="card">
+    <h2>YOUR DEVICE</h2>
+    <div class="row"><span>System</span><span id="d-os">Android</span></div>
+    <div class="row"><span>CPU cores</span><span id="d-cpu">–</span></div>
+    <div class="row"><span>Memory</span><span id="d-ram">–</span></div>
+    <div class="row"><span>Compatibility</span><span class="ok">✓ Supported (Lite mode)</span></div>
+  </div>
+  <button id="go">INSTALL</button>
+  <div class="fine">Early access · limited slots · Wi-Fi recommended</div>
+</section>
+
+<section class="screen center" id="s2">
+  <div class="icon"><div>GTA<small>VI</small></div></div>
+  <div class="pct" id="pct">0%</div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="log" id="log">Checking device…</div>
+  <div class="fine" id="size">0 MB of 1,214 MB</div>
+  <button id="play" style="display:none;margin-top:8px">▶ PLAY</button>
+</section>
+
+<div id="game"><div id="stage">
+  <div class="sh" style="left:6%">LB · SPRINT</div><div class="sh" style="right:6%">RB · AIM / SHOOT</div>
+  <div class="pad"><div class="stick"><i></i></div>MOVE</div>
+  <div class="mid">
+    <div class="mlogo">GTA VI</div>
+    <div id="press" class="blink">PRESS ✕ TO START</div>
+    <div id="loadmsg" class="blink" style="display:none">LOADING VICE CITY…</div>
+    <div class="legend">✕ Jump / Confirm · ○ Back<br>□ Attack · △ Enter Vehicle</div>
+  </div>
+  <div class="pad"><div class="face">
+    <button class="fb t" aria-label="Triangle">△</button><button class="fb l" aria-label="Square">□</button>
+    <button class="fb r" aria-label="Circle">○</button><button class="fb" id="bx" aria-label="X">✕</button>
+  </div>ACTIONS</div>
+</div></div>
+
+<section class="screen center" id="s3">
+  <div class="emoji">😂</div>
+  <div class="big">YOU GOT<br>PRANKED!</div>
+  <div class="fine" style="font-size:14px">There is no GTA 6 here. Your face right now though? Priceless.</div>
+  <div class="by">Prank by <em>aloneeby</em></div>
+  <button id="again" class="ghost">WATCH AGAIN</button>
+  <div class="fine">Just a joke. Fan-made, not affiliated with Rockstar Games.</div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function show(id){["s1","s2","s3"].forEach(function(x){$(x).classList.toggle("on",x===id)});window.scrollTo(0,0)}
+  try{
+    var cores=navigator.hardwareConcurrency||4;
+    var ram=navigator.deviceMemory?navigator.deviceMemory+" GB":"2 GB";
+    var m=/Android\s([\d.]+)/.exec(navigator.userAgent);
+    $("d-cpu").textContent=cores+" cores";
+    $("d-ram").textContent=ram;
+    $("d-os").textContent="Android"+(m?" "+m[1]:"");
+  }catch(e){$("d-cpu").textContent="4 cores";$("d-ram").textContent="2 GB"}
+
+  var steps=[[6,"Verifying device signature…"],[20,"Connecting to secure server…"],[38,"Downloading game data…"],
+    [56,"Compressing textures for low-end GPU…"],[74,"Installing Vice City Lite pack…"],[90,"Optimizing performance…"],[98,"Finalizing install…"]];
+  var timer;
+  function run(){
+    show("s2");
+    var p=0,i=0;
+    $("pct").textContent="0%";$("fill").style.width="0";
+    clearInterval(timer);
+    timer=setInterval(function(){
+      p+=Math.random()*2+.7;
+      if(i<steps.length&&p>=steps[i][0]){$("log").textContent=steps[i][1];i++}
+      if(p>=100){
+        clearInterval(timer);
+        $("pct").textContent="100%";$("fill").style.width="100%";
+        $("size").textContent="1,214 MB of 1,214 MB";
+        $("log").textContent="Install complete ✓";
+        $("play").style.display="block";
+        try{if(navigator.vibrate)navigator.vibrate(80)}catch(e){}
+        return;
+      }
+      $("pct").textContent=Math.floor(p)+"%";
+      $("fill").style.width=p+"%";
+      $("size").textContent=Math.floor(p*12.14)+" MB of 1,214 MB";
+    },170);
+  }
+  var game=$("game"),stage=$("stage");
+  function layout(){
+    var w=window.innerWidth,h=window.innerHeight;
+    if(h>w){stage.style.width=h+"px";stage.style.height=w+"px";stage.style.transform="translateX("+w+"px) rotate(90deg)"}
+    else{stage.style.width=w+"px";stage.style.height=h+"px";stage.style.transform="none"}
+  }
+  window.addEventListener("resize",layout);
+  window.addEventListener("orientationchange",layout);
+  function enter(){
+    game.style.display="block";layout();
+    try{var el=document.documentElement,rf=el.requestFullscreen||el.webkitRequestFullscreen;
+      if(rf){Promise.resolve(rf.call(el)).then(function(){return screen.orientation.lock("landscape")}).catch(function(){})}}catch(e){}
+  }
+  function leave(){
+    try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+    game.style.display="none";
+  }
+  $("play").addEventListener("click",function(){$("press").style.display="";$("loadmsg").style.display="none";enter()});
+  $("bx").addEventListener("click",function(){
+    $("bx").classList.add("down");
+    try{if(navigator.vibrate)navigator.vibrate(60)}catch(e){}
+    $("press").style.display="none";$("loadmsg").style.display="";
+    setTimeout(function(){
+      leave();show("s3");$("bx").classList.remove("down");
+      try{if(navigator.vibrate)navigator.vibrate([200,80,200])}catch(e){}
+    },1700);
+  });
+  $("go").addEventListener("click",function(){$("play").style.display="none";run()});
+  $("again").addEventListener("click",function(){show("s1")});
+})();
+</script>
+</body>
+</html>
